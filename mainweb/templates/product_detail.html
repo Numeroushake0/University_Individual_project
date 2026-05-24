@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-4 mt-2">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('home') }}" class="text-decoration-none">Головна</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('catalog', category=item.category) }}" class="text-decoration-none">Каталог ({{ item.category }})</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ item.name }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 sticky-top" style="top: 20px;">
+            <div class="card-body text-center p-4">
+                <div class="display-1 text-muted mb-4 p-5 bg-light rounded">
+                    💻
+                </div>
+                
+                <h4 class="card-title fw-bold text-start">{{ item.name }}</h4>
+                <div class="text-start mb-4">
+                    <span class="badge bg-secondary">Код товару: {{ item.id + 47100000 }}</span> </div>
+                
+                <div class="bg-light p-3 rounded mb-4 text-start border">
+                    <p class="text-muted mb-1 small">Ціна:</p>
+                    <h2 class="text-success fw-bold mb-0">{{ item.price }} ₴</h2>
+                </div>
+                
+                {% if item.url %}
+                    <a href="{{ item.url }}" target="_blank" class="btn btn-success btn-lg w-100 mb-2 shadow-sm">
+                        🛒 Купити в магазині
+                    </a>
+                {% else %}
+                    <button class="btn btn-secondary btn-lg w-100 mb-2 shadow-sm" disabled>Немає в наявності</button>
+                {% endif %}
+                
+                <a href="{{ url_for('catalog', category=item.category) }}" class="btn btn-outline-secondary w-100">Назад до каталогу</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-header bg-white border-bottom pt-4 pb-3">
+                <h4 class="mb-0 fw-bold">Характеристики {{ item.name }}</h4>
+            </div>
+            <div class="card-body p-4">
+                
+                <table class="table table-striped table-hover mb-5">
+                    <tbody>
+                        <tr>
+                            <th scope="row" class="w-50 text-muted">Тип комплектуючої</th>
+                            <td class="fw-bold">{{ item.category }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="text-muted">Актуальність ціни (останнє оновлення)</th>
+                            <td>{{ item.last_updated.strftime('%d.%m.%Y %H:%M') if item.last_updated else 'Невідомо' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h5 class="fw-bold mb-3">Детальний опис та специфікації</h5>
+                
+                {% if item.description %}
+                    <div class="p-3 bg-light rounded border" style="white-space: pre-wrap; font-size: 0.95rem; line-height: 1.6;">{{ item.description }}</div>
+                {% else %}
+                    <div class="alert alert-secondary">
+                        Технічні характеристики для цього товару наразі не заповнені. Адміністратор може додати їх через панель управління, вказавши посилання на інтернет-магазин.
+                    </div>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

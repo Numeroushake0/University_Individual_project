@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0">
+            <div class="card-header bg-primary text-white text-center py-3">
+                <h4 class="mb-0">Вхід до кабінету</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-center text-muted mb-4">
+                    Увійдіть, щоб переглянути свої збережені конфігурації.
+                </p>
+
+                <form method="POST" action="{{ url_for('login') }}">
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Ім'я користувача (Логін)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">👤</span>
+                            <input type="text" class="form-control" id="username" name="username" placeholder="Введіть ваш логін" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-bold">Пароль</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">🔒</span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Введіть ваш пароль" required>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Увійти</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card-footer bg-light text-center py-3">
+                <span class="text-muted">Ще не маєте акаунту?</span>
+                <a href="{{ url_for('register') }}" class="text-decoration-none fw-bold">Зареєструйтеся</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

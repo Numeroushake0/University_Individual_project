@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-sliders"></i> Розумний алгоритм підбору ПК</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">Введіть ваш бюджет та побажання. Наш алгоритм підбере 100% сумісні комплектуючі.</p>
+                
+                <form method="POST" action="{{ url_for('configurator') }}">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold text-primary">Ваш бюджет (₴) *</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₴</span>
+                                <input type="number" step="0.01" class="form-control" name="budget" placeholder="Наприклад: 50000" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Кольорова палітра</label>
+                            <select class="form-select" name="color">
+                                <option value="any">Не має значення</option>
+                                <option value="Black">Чорний (Black)</option>
+                                <option value="White">Білий (White)</option>
+                                <option value="Silver">Сріблястий (Silver)</option>
+                                <option value="RGB">З яскравим RGB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Бажана платформа (Сокет)</label>
+                            <select class="form-select" name="socket">
+                                <option value="any">Автопідбір (Найкраще за ці гроші)</option>
+                                <option value="AM5">AMD Ryzen (AM5) - Найновіша</option>
+                                <option value="AM4">AMD Ryzen (AM4) - Бюджетна</option>
+                                <option value="LGA1700">Intel Core (LGA1700)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Блок живлення (Потужність)</label>
+                            <select class="form-select" name="power">
+                                <option value="auto">Розрахувати автоматично</option>
+                                <option value="600">~ 600W (Для бюджетних збірок)</option>
+                                <option value="750">~ 750W (Оптимальний баланс)</option>
+                                <option value="850">850W та більше (Для потужних ПК)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-success btn-lg w-100 shadow-sm" type="submit">
+                        Підібрати ідеальну збірку
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {% if build %}
+        <div class="card shadow-lg border-success">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Оптимізована збірка знайдена!</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    {% for category, item in build.parts.items() %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="badge bg-secondary me-2">{{ category }}</span>
+                                <strong>{{ item.name }}</strong>
+                            </div>
+                            <span class="text-primary fw-bold">{{ item.price }} ₴</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="card-footer bg-light d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">Загальна вартість:</h5>
+                        <h3 class="text-success mb-0">{{ build.total_price }} ₴</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

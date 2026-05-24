@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">{% if item %}Редагування позиції{% else %}Додавання нового продукту{% endif %}</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Назва моделі</label>
+                        <input type="text" class="form-control" name="name" value="{{ item.name if item else '' }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Категорія комплектуючої</label>
+                        <select class="form-select" name="category">
+                            <option value="CPU" {% if item and item.category == 'CPU' %}selected{% endif %}>Процесори</option>
+                            <option value="GPU" {% if item and item.category == 'GPU' %}selected{% endif %}>Відеокарти</option>
+                            <option value="Motherboard" {% if item and item.category == 'Motherboard' %}selected{% endif %}>Материнські плати</option>
+                            <option value="RAM" {% if item and item.category == 'RAM' %}selected{% endif %}>Оперативна пам'ять</option>
+                            <option value="Cooling" {% if item and item.category == 'Cooling' %}selected{% endif %}>Система охолодження</option>
+                            <option value="SSD" {% if item and item.category == 'SSD' %}selected{% endif %}>SSD накопичувачі</option>
+                            <option value="HDD" {% if item and item.category == 'HDD' %}selected{% endif %}>Жорсткі диски</option>
+                            <option value="PSU" {% if item and item.category == 'PSU' %}selected{% endif %}>Блоки живлення</option>
+                            <option value="Case" {% if item and item.category == 'Case' %}selected{% endif %}>Корпуси</option>
+                            <option value="Accessory" {% if item and item.category == 'Accessory' %}selected{% endif %}>Аксесуари</option>
+                            <option value="MiniPC" {% if item and item.category == 'MiniPC' %}selected{% endif %}>Міні ПК</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Базова ціна (₴)</label>
+                        <input type="number" step="0.01" class="form-control" name="price" value="{{ item.price if item else '' }}" placeholder="Залишіть 0, якщо є URL">
+                    </div>
+
+                    <div class="row mb-3 bg-light p-3 rounded border">
+                        <h6 class="text-primary mb-3"><i class="bi bi-cpu"></i> Дані для розумного підбору</h6>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Сокет</label>
+                            <input type="text" class="form-control" name="socket" value="{{ item.socket if item else '' }}" placeholder="Напр., AM5, LGA1700">
+                            <div class="form-text small">Для CPU, Motherboard, Cooling</div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Потужність (Вт)</label>
+                            <input type="number" class="form-control" name="power_w" value="{{ item.power_w if item else '' }}" placeholder="Напр., 65 або 750">
+                            <div class="form-text small">Споживання або потужність БЖ</div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Колір</label>
+                            <select class="form-select" name="color">
+                                <option value="" {% if not item or not item.color %}selected{% endif %}>Не вказано</option>
+                                <option value="Black" {% if item and item.color == 'Black' %}selected{% endif %}>Чорний (Black)</option>
+                                <option value="White" {% if item and item.color == 'White' %}selected{% endif %}>Білий (White)</option>
+                                <option value="Silver" {% if item and item.color == 'Silver' %}selected{% endif %}>Сріблястий (Silver)</option>
+                                <option value="RGB" {% if item and item.color == 'RGB' %}selected{% endif %}>З яскравим RGB</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Посилання на інтернет-магазин (URL)</label>
+                        <input type="url" class="form-control" name="url" value="{{ item.url if item else '' }}" placeholder="https://rozetka.com.ua/...">
+                        <div class="form-text text-primary">💡 Якщо вказати посилання, система автоматично спробує взяти актуальну ціну та опис з сайту під час збереження!</div>
+                    </div>
+
+                    {% if item %}
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" name="auto_parse" value="true" id="autoParse">
+                        <label class="form-check-label text-danger fw-bold" for="autoParse">
+                            Оновити характеристики та ціну з сайту магазину зараз
+                        </label>
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Технічні характеристики / Опис</label>
+                        <textarea class="form-control" name="description" rows="4" placeholder="Тут відображатимуться спарсені або введені вручну характеристики">{{ item.description if item else '' }}</textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">Назад до панелі</a>
+                        <button type="submit" class="btn btn-primary px-4">Зберегти зміни</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

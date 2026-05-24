@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white text-center py-3">
+                <h4 class="mb-0">Створення акаунту</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="text-center text-muted mb-4">
+                    Зареєструйтесь, щоб мати змогу зберігати оптимізовані збірки ПК у власному кабінеті.
+                </p>
+
+                <form method="POST" action="{{ url_for('register') }}">
+                    
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Ім'я користувача (Логін)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">👤</span>
+                            <input type="text" class="form-control" id="username" name="username" placeholder="Введіть ваш логін" required minlength="3" maxlength="20">
+                        </div>
+                        <div class="form-text">Від 3 до 20 символів.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-bold">Пароль</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light">🔒</span>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Введіть надійний пароль" required minlength="6">
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Зареєструватися</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="card-footer bg-light text-center py-3">
+                <span class="text-muted">Вже маєте акаунт?</span>
+                <a href="{{ url_for('login') }}" class="text-decoration-none fw-bold">Увійдіть тут</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
