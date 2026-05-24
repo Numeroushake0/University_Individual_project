@@ -26,7 +26,7 @@ def parse_product_data(url):
         prompt = f"""
         Ти - експерт з комп'ютерного "заліза". Я дам тобі текст зі сторінки інтернет-магазину.
         Твоя задача - витягнути з нього характеристики товару і повернути ВИКЛЮЧНО у форматі JSON.
-        Не пиши ніякого тексту до або після JSON.
+        Не пиши ніякого текста до або після JSON.
 
         Ось ключі, які мають бути в JSON:
         - "name": повна офіційна назва товару (як на сторінці)
@@ -42,8 +42,8 @@ def parse_product_data(url):
 
         print("DEBUG: Відправляємо запит до Gemini...")
         ai_response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
+            model='gemini-2.5-flash-lite',
+            contents=prompt
         )
 
         result_text = ai_response.text.strip()
@@ -72,7 +72,7 @@ def generate_build_review(build_parts, total_price):
             
         prompt = f"""
         Ти - професійний та доброзичливий експерт-консультант з підбору комп'ютерного заліза.
-        Наша система автоматично підібрала для користувача такий комп'ютер:
+        Наша sistema автоматично підібрала для користувача такий комп'ютер:
         
         {parts_text}
         Загальна вартість всієї збірки: {total_price} ₴
@@ -83,8 +83,8 @@ def generate_build_review(build_parts, total_price):
         """
 
         ai_response = client.models.generate_content(
-            model='gemini-2.5-flash',
-            contents=prompt,
+            model='gemini-2.5-flash-lite',
+            contents=prompt
         )
         return ai_response.text.strip()
         
