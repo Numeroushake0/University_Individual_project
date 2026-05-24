@@ -1,9 +1,13 @@
 import cloudscraper
 from bs4 import BeautifulSoup
 import json
+import os
 from google import genai
+from dotenv import load_dotenv
 
-GEMINI_API_KEY = "AIzaSyCVTpxkD8eVL2kFWDw7K3MyV4KbIDKcJNo"
+load_dotenv()
+
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
@@ -25,6 +29,7 @@ def parse_product_data(url):
         Не пиши ніякого тексту до або після JSON.
 
         Ось ключі, які мають бути в JSON:
+        - "name": повна офіційна назва товару (як на сторінці)
         - "price": число (ціна товару, шукай біля слів "грн", "₴" або "Купити". Поверни ТІЛЬКИ цифри без пробілів, наприклад 32649) або null
         - "desc": короткий технічний опис товару (до 300 символів, українською)
         - "socket": рядок (наприклад "AM5", "LGA1700") або null

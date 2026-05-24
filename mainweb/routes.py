@@ -135,6 +135,7 @@ def add_product():
         if url:
             ai_data = parse_product_data(url)
             if ai_data:
+                name = ai_data.get('name') or name  # <--- Додано оновлення назви
                 price = ai_data.get('price') or price
                 desc = ai_data.get('desc') or desc
                 socket = ai_data.get('socket') or socket
@@ -163,6 +164,7 @@ def edit_product(item_id):
         if request.form.get('auto_parse') and item.url:
             ai_data = parse_product_data(item.url)
             if ai_data:
+                if ai_data.get('name'): item.name = ai_data.get('name')  # <--- Додано оновлення назви
                 if ai_data.get('price'): item.price = ai_data.get('price')
                 if ai_data.get('desc'): item.description = ai_data.get('desc')
                 if ai_data.get('socket'): item.socket = ai_data.get('socket')
